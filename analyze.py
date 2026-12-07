@@ -95,6 +95,15 @@ def report(prices, returns):
     print(f"One-calendar-day share of overnight log gains: {ordinary_share:.2%}")
     print(f"Overnight leads in {rolling.gt(0).mean():.2%} of rolling 1,260-session windows")
 
+    year = returns.index[-1].year
+    year_returns = returns.loc[str(year), ["overnight", "intraday", "buy_hold"]]
+    year_summary = pd.DataFrame({
+        "compounded": year_returns.sum().map(math.expm1),
+        "sum of daily simple returns": year_returns.apply(lambda column: column.map(math.expm1)).sum(),
+    })
+    print(f"\n{year} price returns through {year_returns.index[-1].date()}")
+    print(year_summary.to_string(float_format=lambda value: f"{value:+.4%}"))
+
 
 def compare_workbook(prices, workbook):
     closes = pd.read_excel(workbook, usecols=["Date", "Last Price"]).set_index("Date")
