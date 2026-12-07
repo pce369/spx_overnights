@@ -38,3 +38,16 @@ The script downloads the historical sample through December 4, 2026. Use a saved
 
     python analyze.py --prices-json spy-events.json
     python analyze.py --workbook TheTruthaboutOvernights_data1.xlsx
+
+## Checking the article's 2026 figures
+
+The article attributes virtually all long-run SPX price gains to overnight gaps and uses SPY for its separate 2026 comparison of about +12% overnight and −5% intraday. This repository tests the long-run pattern with SPY. The article excerpt does not give a data cutoff.
+
+From the final 2025 close through December 4, 2026:
+
+| Calculation | Overnight | Intraday | Close to close |
+|---|---:|---:|---:|
+| Compounded price return | +12.74% | −5.29% | +6.77% |
+| Sum of daily simple returns | +12.4968% | −4.8055% | +7.6540% |
+
+The sums round to +12% and −5% at whole-percent precision. This is consistent with the quoted figures, but the excerpt does not establish that the author used sums. Use compounded returns to describe the change in an investor's wealth.
